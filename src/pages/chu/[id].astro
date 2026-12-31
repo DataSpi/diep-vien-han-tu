@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import Khung from '../../layouts/Khung.astro';
+import Han from '../../components/Han.astro';
+import VietNet from '../../components/VietNet.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('chu')).map((bai) => ({ params: { id: bai.id }, props: { bai } }));
+}
+const { bai } = Astro.props;
+const d = bai.data;
+const { Content } = await render(bai);
+---
+<Khung tua={`${d.phon} ${d.hanViet}, ${d.nghia}`} moTa={d.tomTat}>
+  <h1><Han>{d.phon}</Han> {d.hanViet}, {d.nghia}</h1>
+  <p class="am">Pinyin <strong>{d.pinyin}</strong>, âm Hán Việt <strong>{d.hanViet}</strong></p>
+  <p>{d.tomTat}</p>
+  {d.video && <p><a href={d.video}>Xem tập này trên YouTube</a></p>}
+
+  <div class="hai">
+    <VietNet chu={d.phon} />
+    {d.gian !== d.phon && <VietNet chu={d.gian} gian />}
+  </div>
+
+  {d.hinh.length > 0 && (
+    <section>
+      <h2>Hình chữ qua các đời</h2>
+      <ol class="doi">
+        {d.hinh.map((h) => (
+          <li>
+            <img src={h.anh.src} width="110" height="110" alt={`${d.phon} dạng ${h.ten}`} />
+            <strong>{h.ten}</strong>
+            <span>{h.ghiChu}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  <article><Content components={{ Han }} /></article>
+
+  {d.ho.length > 0 && (
+    <section>
+      <h2>Những chữ mượn tiếng của <Han>{d.phon}</Han></h2>
+      <div class="cuon">
+        <table>
+          <thead><tr><th>Phồn</th><th>Giản</th><th>Pinyin</th><th>Hán Việt</th><th>Nghĩa</th><th>Phần gợi nghĩa</th></tr></thead>
+          <tbody>
+            {d.ho.map((c) => (
+              <tr>
+                <td><Han>{c.phon}</Han></td><td><Han gian>{c.gian}</Han></td>
+                <td>{c.pinyin}</td><td>{c.hanViet}</td><td>{c.nghia}</td><td>{c.goiNghia}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <section>
+    <h2>Nguồn</h2>
+    <ul>
+      {d.nguon.map((n) => <li><a href={n.url}>{n.ten}</a></li>)}
+      {d.hinh.map((h) => <li><a href={h.nguon}>Hình {h.ten}, Wikimedia Commons</a> (phạm vi công cộng)</li>)}
+    </ul>
+  </section>
+</Khung>
+
+<style>
+  .am { color: var(--nhat); }
+  .hai { display: flex; flex-wrap: wrap; gap: 2rem; margin: 2rem 0; }
+  .doi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 1.5rem 1rem; }
+  .doi img, .doi strong, .doi span { display: block; }
+  .doi span { font-size: .9rem; line-height: 1.5; color: var(--nhat); }
+</style>

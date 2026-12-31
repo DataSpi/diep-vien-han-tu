@@ -1,0 +1,8 @@
+---
+// Luôn dùng component này cho chữ Hán: cùng một mã chữ, font phồn và giản có thể vẽ khác nhau.
+interface Props {
+  gian?: boolean;
+}
+const { gian = false } = Astro.props;
+---
+<span class="han" lang={gian ? 'zh-Hans' : 'zh-Hant'}><slot /></span>

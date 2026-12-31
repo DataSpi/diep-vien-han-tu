@@ -1,0 +1,29 @@
+{
+  "name": "diep-vien-han-tu",
+  "version": "0.1.0",
+  "description": "Trang tra cứu của kênh Điệp Viên Hán Tự",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@fontsource/be-vietnam-pro": "^6.0.2",
+    "@fontsource/noto-serif-sc": "^6.0.1",
+    "@fontsource/noto-serif-tc": "^6.0.1",
+    "astro": "^7.5.5",
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data": "^2.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "private": true
+}

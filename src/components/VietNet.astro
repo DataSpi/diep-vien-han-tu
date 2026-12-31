@@ -1,0 +1,70 @@
+---
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+interface Props {
+  chu: string;
+  gian?: boolean;
+}
+const { chu, gian = false } = Astro.props;
+// Nhúng dữ liệu nét lúc build, trình duyệt khỏi gọi CDN ngoài.
+const duLieu = JSON.parse(
+  await readFile(join(process.cwd(), 'node_modules/hanzi-writer-data', `${chu}.json`), 'utf8'),
+);
+const soNet = duLieu.strokes.length;
+---
+<figure class="viet-net" data-chu={chu} data-net={JSON.stringify(duLieu)}>
+  <div class="o" role="img" aria-label={`Chữ ${chu}, ${soNet} nét`}></div>
+  <figcaption>{gian ? 'Giản thể' : 'Phồn thể'}, {soNet} nét</figcaption>
+  <div class="nut">
+    <button type="button" data-viec="xem">Xem viết</button>
+    <button type="button" data-viec="tap">Tập viết</button>
+  </div>
+  <p class="bao" aria-live="polite"></p>
+</figure>
+
+<script>
+  import HanziWriter from 'hanzi-writer';
+
+  const mau = (ten: string) => getComputedStyle(document.documentElement).getPropertyValue(ten).trim();
+
+  document.querySelectorAll<HTMLElement>('.viet-net').forEach((khung) => {
+    const { chu, net } = khung.dataset;
+    const o = khung.querySelector<HTMLElement>('.o');
+    const bao = khung.querySelector<HTMLElement>('.bao');
+    if (!chu || !net || !o || !bao) return;
+
+    const writer = HanziWriter.create(o, chu, {
+      width: 200,
+      height: 200,
+      padding: 12,
+      strokeColor: mau('--muc'),
+      outlineColor: mau('--vien'),
+      drawingColor: mau('--cam'),
+      highlightColor: mau('--cam'),
+      charDataLoader: () => JSON.parse(net),
+    });
+
+    khung.querySelector('[data-viec=xem]')?.addEventListener('click', () => {
+      writer.cancelQuiz();
+      bao.textContent = '';
+      writer.animateCharacter();
+    });
+    khung.querySelector('[data-viec=tap]')?.addEventListener('click', () => {
+      bao.textContent = 'Viết từng nét vào ô.';
+      writer.quiz({
+        onComplete: ({ totalMistakes }) => {
+          bao.textContent = totalMistakes ? `Xong, trượt ${totalMistakes} lần.` : 'Xong, không trượt nét nào.';
+        },
+      });
+    });
+  });
+</script>
+
+<style>
+  .viet-net { margin: 0; text-align: center; }
+  .o { width: 200px; height: 200px; margin: 0 auto; background: var(--giay); border: 2px solid var(--muc); border-radius: 12px; touch-action: none; }
+  figcaption { margin: .5rem 0; font-weight: 600; }
+  .nut { display: flex; gap: .5rem; justify-content: center; }
+  .bao { min-height: 1.6em; margin: .4rem 0 0; font-size: .9rem; }
+</style>
