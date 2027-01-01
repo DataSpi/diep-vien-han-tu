@@ -13,6 +13,7 @@
     "@fontsource/be-vietnam-pro": "^6.0.2",
     "@fontsource/noto-serif-sc": "^6.0.1",
     "@fontsource/noto-serif-tc": "^6.0.1",
+    "@fontsource/protest-revolution": "^6.0.2",
     "astro": "^7.5.5",
     "hanzi-writer": "^3.7.3",
     "hanzi-writer-data": "^2.0.1"

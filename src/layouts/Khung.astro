@@ -2,6 +2,7 @@
 import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/800.css';
+import '@fontsource/protest-revolution/400.css';
 import '@fontsource/noto-serif-tc/600.css';
 import '@fontsource/noto-serif-sc/600.css';
 import '../styles/chung.css';
@@ -20,6 +21,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1e2bc" />
     <title>{tuaDay}</title>
     <meta name="description" content={moTa} />
     <link rel="canonical" href={url} />
@@ -38,6 +40,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <nav><a href={duongDan('gioi-thieu/')}>Giới thiệu</a></nav>
     </header>
     <main><slot /></main>
+    <div class="canh" aria-hidden="true"></div>
     <footer>Điệp Viên Hán Tự. <a href={duongDan('gioi-thieu/#nguon')}>Nguồn hình và dữ liệu</a></footer>
   </body>
 </html>

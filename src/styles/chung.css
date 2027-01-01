@@ -1,28 +1,39 @@
+/* Bảng màu tranh Đông Hồ, cùng mã với video của kênh.
+   Chữ Hán luôn để mực đen trên giấy trống, không đặt lên hoa văn. */
 :root {
-  --nen: #f3faff;
-  --giay: #ffffff;
-  --muc: #08143d;
-  --nhat: #46517a;
-  --vien: #c5dcec;
-  --xanh: #0062b8;
-  --cam: #ff5e00;
+  --nen: #f1e2bc;
+  --giay: #f7edd3;
+  --muc: #1e1914;
+  --nhat: #5e4e3a;
+  --vien: #cdb88d;
+  --xanh: #2f5d73;
+  --cam: #d9701a;
+  --son: #c6432b;
+  --hoe: #e5a32a;
+  --tua: 'Protest Revolution', 'Be Vietnam Pro', sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--nen); color: var(--muc); font: 400 1.0625rem/1.7 'Be Vietnam Pro', system-ui, sans-serif; }
-.dau, main, footer { width: min(100% - 2rem, 48rem); margin-inline: auto; }
+body { margin: 0; background: var(--nen) url('../assets/khung/giay-diep.webp'); color: var(--muc); font: 400 1.0625rem/1.7 'Be Vietnam Pro', system-ui, sans-serif; }
+.dau, main, footer { width: min(100% - 2rem, 52rem); margin-inline: auto; }
+/* Khung viền đen đôi của tờ tranh */
+main { padding: clamp(1.5rem, 5vw, 3rem); border: 6px solid var(--muc); outline: 2px solid var(--muc); outline-offset: -14px; }
 .dau { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
-.ten { display: flex; align-items: center; gap: .6rem; font-weight: 800; color: inherit; text-decoration: none; }
+.ten { display: flex; align-items: center; gap: .6rem; font: 400 1.5rem/1.1 var(--tua); color: inherit; text-decoration: none; }
 a { color: var(--xanh); }
-h1, h2 { line-height: 1.25; font-weight: 800; text-wrap: balance; }
-h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 1.5rem 0 .75rem; }
-h2 { font-size: 1.4rem; margin: 2.5rem 0 .75rem; }
+h1, h2 { line-height: 1.25; font-family: var(--tua); font-weight: 400; word-spacing: .12em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.2rem); margin: 0 0 .75rem; }
+h2 { font-size: 1.8rem; margin: 2.5rem 0 .75rem; }
+/* Vạch màu in lệch khỏi nét đen */
+h2::after { content: ''; display: block; width: 4.5rem; height: 6px; margin-top: .35rem; background: var(--hoe); box-shadow: 4px 3px 0 var(--muc); }
 .han { font-weight: 600; font-family: 'Noto Serif TC', serif; }
 .han[lang='zh-Hans'] { font-family: 'Noto Serif SC', serif; }
-button { font: 600 .9rem 'Be Vietnam Pro', sans-serif; padding: .5rem .8rem; border: 2px solid var(--muc); border-radius: 8px; background: var(--giay); color: var(--muc); cursor: pointer; }
+button { font: 600 .9rem 'Be Vietnam Pro', sans-serif; padding: .5rem .8rem; border: 2px solid var(--muc); border-radius: 3px; background: var(--giay); color: var(--muc); cursor: pointer; }
 button:hover { background: var(--muc); color: var(--giay); }
 :focus-visible { outline: 3px solid var(--cam); outline-offset: 2px; }
 .cuon { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--vien); }
 td .han { font-size: 1.6rem; line-height: 1.2; }
-footer { margin-top: 4rem; padding: 1.5rem 0; border-top: 1px solid var(--vien); font-size: .9rem; color: var(--nhat); }
+/* Dải tranh cuối trang, ảnh vẽ bằng bộ vẽ của kênh */
+.canh { height: max(14rem, 27vw); margin-top: 3rem; background: url('../assets/khung/canh-dong.webp') 68% bottom / max(100%, 52rem) auto no-repeat; }
+footer { padding: 1.25rem 0; font-size: .9rem; color: var(--nhat); }
