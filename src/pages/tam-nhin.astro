@@ -1,0 +1,13 @@
+---
+import Khung from '../layouts/Khung.astro';
+import Bai from '../noi-dung/tam-nhin.mdx';
+---
+<Khung tua="Tầm nhìn" moTa="Người Việt có sẵn nửa tấm bản đồ chữ Hán là âm Hán Việt. Điệp Viên Hán Tự dạy cách đọc tấm bản đồ ấy, bằng lịch sử thật của từng con chữ.">
+  <h1>Vì sao chữ có cái mặt đó</h1>
+  <div class="tam-nhin"><Bai /></div>
+</Khung>
+
+<style>
+  .tam-nhin :global(img) { display: block; width: 100%; height: auto; margin-block: 1.5rem; }
+  .tam-nhin :global(li), .tam-nhin :global(p) { overflow-wrap: anywhere; }
+</style>

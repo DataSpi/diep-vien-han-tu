@@ -19,6 +19,7 @@ body { margin: 0; background: var(--nen) url('../assets/khung/giay-diep.webp'); 
 main { padding: clamp(1.5rem, 5vw, 3rem); border: 6px solid var(--muc); outline: 2px solid var(--muc); outline-offset: -14px; }
 .dau { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
 .ten { display: flex; align-items: center; gap: .6rem; font: 400 1.5rem/1.1 var(--tua); color: inherit; text-decoration: none; }
+.menu { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: flex-end; }
 a { color: var(--xanh); }
 h1, h2 { line-height: 1.25; font-family: var(--tua); font-weight: 400; word-spacing: .12em; text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 7vw, 3.2rem); margin: 0 0 .75rem; }

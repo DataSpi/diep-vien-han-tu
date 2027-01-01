@@ -37,7 +37,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
         <img src={duongDan('logo.png')} alt="" width="44" height="44" />
         Điệp Viên Hán Tự
       </a>
-      <nav><a href={duongDan('gioi-thieu/')}>Giới thiệu</a></nav>
+      <nav class="menu"><a href={duongDan('tam-nhin/')}>Tầm nhìn</a><a href={duongDan('gioi-thieu/')}>Giới thiệu</a></nav>
     </header>
     <main><slot /></main>
     <div class="canh" aria-hidden="true"></div>
